@@ -13,10 +13,10 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@astrojs/mdx": "^7.0.8",
-    "@iconify-json/tabler": "^1.2.43",
-    "astro": "^7.4.4",
+    "@iconify-json/tabler": "^1.2.47",
+    "astro": "^7.4.13",
     "astro-icon": "^1.2.0",
-    "sass-embedded": "^1.107.0",
+    "sass-embedded": "^1.108.2",
     "sharp": "^0.35.5",
     "typescript": "^6.0.3"
   },
