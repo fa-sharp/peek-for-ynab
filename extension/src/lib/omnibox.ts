@@ -248,14 +248,11 @@ export async function checkBrowserBarPermission() {
   return !!settings?.omnibox;
 }
 
-type OmniboxDescriptionStyle = "match" | "dim";
-type OmniboxBrowser = "chrome" | "firefox";
-
 /** Format description text for Chromium's XML markup or Firefox's plain-text UI. */
 export function formatOmniboxText(
   text: string,
-  style?: OmniboxDescriptionStyle,
-  targetBrowser: OmniboxBrowser = import.meta.env.BROWSER
+  style?: "match" | "dim",
+  targetBrowser = import.meta.env.BROWSER
 ) {
   if (targetBrowser === "firefox") return style === "match" ? `【${text}】` : text;
 
