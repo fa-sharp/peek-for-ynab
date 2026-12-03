@@ -1,4 +1,5 @@
 import type { Browser } from "#imports";
+import { accountsQuery, categoryGroupsQuery, payeesQuery } from "~lib/api";
 import type { Account, Category, CategoryGroupWithCategories } from "~lib/api/client";
 import { ONE_DAY_IN_MILLIS } from "./constants";
 import { createQueryClient } from "./queryClient";
@@ -374,19 +375,19 @@ export async function getBrowserBarDataForBudget(budgetId: string) {
   });
   const [{ payees }, { categoryGroups }, { accounts }] = await Promise.all([
     queryClient.query<{ payees: CachedPayee[] }>({
-      queryKey: ["payees", { budgetId }],
+      queryKey: payeesQuery(budgetId).queryKey,
       queryFn: () => ({ payees: [] }),
     }),
     queryClient.query<{
       categoryGroups: CategoryGroupWithCategories[];
     }>({
-      queryKey: ["categoryGroups", { budgetId }],
+      queryKey: categoryGroupsQuery(budgetId).queryKey,
       queryFn: () => ({ categoryGroups: [] }),
     }),
     queryClient.query<{
       accounts: Account[];
     }>({
-      queryKey: ["accounts", { budgetId }],
+      queryKey: accountsQuery(budgetId).queryKey,
       queryFn: () => ({ accounts: [] }),
     }),
   ]);
