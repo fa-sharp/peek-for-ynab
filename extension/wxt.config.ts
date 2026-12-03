@@ -36,6 +36,10 @@ export default defineConfig({
     keepProfileChanges: true,
   },
   modules: ["@wxt-dev/auto-icons", "@wxt-dev/module-react"],
+  zip: {
+    sourcesRoot: resolve(import.meta.dirname, ".."),
+    excludeSources: ["extension/build"],
+  },
   manifest: ({ mode }) => ({
     key: process.env.CRX_PUBLIC_KEY,
     name: "Peek for YNAB",
@@ -58,6 +62,9 @@ export default defineConfig({
       gecko: {
         id: "{e734411e-6aae-4590-ab10-65e7a226b311}",
         strict_min_version: "109.0",
+        data_collection_permissions: {
+          required: ["none"],
+        },
       },
     },
     content_security_policy: {
