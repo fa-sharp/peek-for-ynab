@@ -32,6 +32,6 @@ jobs:
             PEEK_YNAB_CLIENT_ID=${{ secrets.STAGING_YNAB_CLIENT_ID }}
             PEEK_YNAB_SECRET=${{ secrets.STAGING_YNAB_SECRET }}
         env:
-          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+          FLY_API_TOKEN: ${{ secrets.STAGING_FLY_API_TOKEN }}
           FLY_ORG: peek-for-ynab
           FLY_REGION: ewr
