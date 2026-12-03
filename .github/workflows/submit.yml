@@ -30,10 +30,10 @@ jobs:
           package-manager-cache: false
       - run: pnpm install --frozen-lockfile
 
-      - name: Package into zip artifact
+      - name: Package into zip artifacts
         env:
           PUBLIC_MAIN_URL: https://peekforynab.com
-        run: pnpm run build:zip
+        run: pnpm run build:zip && pnpm run build:firefox:zip
 
       - name: Submit to stores
         run: pnpm wxt submit --chrome-zip build/*-chrome.zip
