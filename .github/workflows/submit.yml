@@ -30,14 +30,14 @@ jobs:
           package-manager-cache: false
       - run: pnpm install --frozen-lockfile
 
-      - name: Package into zip artifact
+      - name: Package into zip artifacts
         env:
           PUBLIC_MAIN_URL: https://peekforynab.com
-        run: pnpm run build:zip
+        run: pnpm run build:zip && pnpm run build:firefox:zip
 
       - name: Submit to stores
         run: pnpm wxt submit --chrome-zip build/*-chrome.zip
-        ## --firefox-zip build/*-firefox.zip --firefox-sources-zip build/*-sources.zip
+          --firefox-zip build/*-firefox.zip --firefox-sources-zip build/*-sources.zip
         env:
           CHROME_API_VERSION: "v2"
           CHROME_EXTENSION_ID: ${{ secrets.CHROME_EXTENSION_ID }}
@@ -48,12 +48,19 @@ jobs:
           CHROME_CANCEL_PENDING: "true"
           CHROME_DEPLOY_PERCENTAGE: "100"
           CHROME_PUBLISH_TYPE: "DEFAULT_PUBLISH"
+          FIREFOX_EXTENSION_ID: ${{ secrets.FIREFOX_EXTENSION_ID }}
+          FIREFOX_JWT_ISSUER: ${{ secrets.FIREFOX_JWT_ISSUER }}
+          FIREFOX_JWT_SECRET: ${{ secrets.FIREFOX_JWT_SECRET }}
+          FIREFOX_CHANNEL: "listed"
+          FIREFOX_SKIP_SUBMIT_REVIEW: "false"
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         if: github.ref_type == 'tag'
         with:
           working_directory: extension
-          files: build/*-chrome.zip
+          files: |
+            build/*-chrome.zip
+            build/*-firefox.zip
           generate_release_notes: true
           make_latest: true

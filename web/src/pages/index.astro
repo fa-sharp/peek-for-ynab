@@ -2,6 +2,7 @@
 import { Icon } from "astro-icon/components";
 
 import ChromeLogo from "../assets/chrome-logo.png";
+import FirefoxLogo from "../assets/firefox-logo.svg";
 import PopupDark from "../assets/screenshots/popup-dark.png";
 import PopupLight from "../assets/screenshots/popup-light.png";
 import Layout from "./_layout.astro";
@@ -12,7 +13,7 @@ const iconSize = 26;
 
 <Layout>
     <h2 class="heading-big mb-lg">
-        A Chrome extension to quickly check on your spending plan
+        A browser extension to quickly check on your spending plan
     </h2>
     <div class="flex-row gap-lg">
         <Image
@@ -33,20 +34,33 @@ const iconSize = 26;
             layout="constrained"
             priority
         />
-        </div>
-        <div class="browser-logos">
+    </div>
+    <div class="browser-logos">
         <a
             href="https://chromewebstore.google.com/detail/peek-for-ynab/oakibhlecegcmjcjppmjkiaeedoljbmk?hl=en"
             target="_blank"
             rel="noreferrer"
             title="Go to Chrome Web Store">
             <Image
-            src={ChromeLogo}
-            alt="Chrome Web Store logo"
-            width={248}
-            height={75}
-            layout="constrained"
-            priority
+                src={ChromeLogo}
+                alt="Chrome Web Store logo"
+                width={240}
+                height={70}
+                layout="constrained"
+                priority
+            />
+        </a>
+        <a
+            href="https://addons.mozilla.org/en-US/firefox/addon/peek-for-ynab/"
+            target="_blank"
+            rel="noreferrer"
+            title="Go to Firefox Add-on Store">
+            <Image
+                src={FirefoxLogo}
+                alt="Firefox Add-on Store logo"
+                width={205}
+                layout="constrained"
+                priority
             />
         </a>
     </div>
@@ -83,6 +97,7 @@ const iconSize = 26;
 <style>
     .browser-logos {
         display: flex;
+        gap: 1rem;
         margin: 2rem 0;
     }
 

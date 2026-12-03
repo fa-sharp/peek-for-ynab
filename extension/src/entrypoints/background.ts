@@ -5,6 +5,7 @@ import { onMessage } from "~lib/messaging";
 import {
   checkBrowserBarPermission,
   createBrowserBarSuggestions,
+  formatOmniboxText,
   getBrowserBarBudgets,
   getBrowserBarDataForBudget,
   getPossibleTransferFieldCombinations,
@@ -50,7 +51,8 @@ export default defineBackground(() => {
   browser.notifications?.onClicked.addListener(onSystemNotificationClick);
 
   // Setup browser bar
-  const OMNIBOX_START_TEXT = "add <dim>or</dim> transfer";
+  const dim = (text: string) => formatOmniboxText(text, "dim");
+  const OMNIBOX_START_TEXT = `add ${dim("or")} transfer`;
   browser.omnibox.onInputStarted.addListener(async () => {
     if (!(await checkBrowserBarPermission())) {
       browser.omnibox.setDefaultSuggestion({
@@ -80,9 +82,9 @@ export default defineBackground(() => {
 
     browser.omnibox.setDefaultSuggestion({
       description: text.startsWith("add")
-        ? "add (<dim>amount</dim>) (in <dim>budget</dim>) (at <dim>payee</dim>) (for <dim>category</dim>) (on <dim>account</dim>) (memo <dim>memo</dim>)"
+        ? `add (${dim("amount")}) (in ${dim("budget")}) (at ${dim("payee")}) (for ${dim("category")}) (on ${dim("account")}) (memo ${dim("memo")})`
         : text.startsWith("transfer")
-          ? "transfer (<dim>amount</dim>) (in <dim>budget</dim>) (from|to <dim>account</dim>) (from|to <dim>account</dim>) (for <dim>category</dim>) (memo <dim>memo</dim>)"
+          ? `transfer (${dim("amount")}) (in ${dim("budget")}) (from|to ${dim("account")}) (from|to ${dim("account")}) (for ${dim("category")}) (memo ${dim("memo")})`
           : OMNIBOX_START_TEXT,
     });
     const parsedQuery = parseTxInput(text);
