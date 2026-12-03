@@ -1,7 +1,12 @@
 // @vitest-environment node
 import { expect, test } from "vitest";
 
-import { type ParsedTransferQuery, type ParsedTxQuery, parseTxInput } from "~lib/omnibox";
+import {
+  formatOmniboxText,
+  type ParsedTransferQuery,
+  type ParsedTxQuery,
+  parseTxInput,
+} from "~lib/omnibox";
 
 test("'parseTxInput' can skip fields", () => {
   const { amount, memo, categoryQuery } =
@@ -47,4 +52,19 @@ test("'parseTxInput' detects the amount type correctly", () => {
 
   const { amountType: amountType3 } = parseTxInput("add on account") as ParsedTxQuery;
   expect(amountType3).toBe("Outflow");
+});
+
+test("'formatOmniboxText' uses plain-text delimiters for Firefox matches", () => {
+  expect(formatOmniboxText("A & B <Store>", "match", "firefox")).toBe(
+    "【A & B <Store>】"
+  );
+  expect(formatOmniboxText("amount", "dim", "firefox")).toBe("amount");
+  expect(formatOmniboxText("Budget & Co", undefined, "firefox")).toBe("Budget & Co");
+});
+
+test("'formatOmniboxText' preserves XML styling and escaping for Chromium", () => {
+  expect(formatOmniboxText("A & B <Store>", "match", "chrome")).toBe(
+    "<match>A &amp; B &lt;Store&gt;</match>"
+  );
+  expect(formatOmniboxText("amount", "dim", "chrome")).toBe("<dim>amount</dim>");
 });
