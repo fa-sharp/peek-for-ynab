@@ -7,7 +7,7 @@ import { browser } from "#imports";
 import { mockServer } from "~test/mock/msw";
 
 // Test lifecycle
-beforeAll(() => mockServer.listen({ onUnhandledRequest: "error" }));
+beforeAll(() => mockServer.listen({ onUnhandledFrame: "error" }));
 beforeEach(() => {
   // Mock messages to background thread
   fakeBrowser.runtime.onMessage.addListener(
