@@ -13,11 +13,11 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@astrojs/mdx": "^8.1.6",
-    "@iconify-json/tabler": "^1.2.43",
-    "astro": "^7.4.4",
+    "@iconify-json/tabler": "^1.2.47",
+    "astro": "^7.4.13",
     "astro-icon": "^1.2.0",
-    "sass-embedded": "^1.107.0",
-    "sharp": "^0.35.5",
+    "sass-embedded": "^1.108.2",
+    "sharp": "^0.35.6",
     "typescript": "^6.0.3"
   },
   "packageManager": "pnpm@11.20.0+sha512.9a6f330a95b66446ea088faf1521405a8a01f07fde7124cc9958dfed52d4bb436737e65b08f85f37b46fcba375092558ac51262b816844b22f63406ed166bfee"
