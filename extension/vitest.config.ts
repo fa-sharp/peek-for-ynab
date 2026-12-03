@@ -5,6 +5,11 @@ export default defineConfig({
   test: {
     setupFiles: ["fake-indexeddb/auto", "vitest.setup.ts"],
     environment: "happy-dom",
+    environmentOptions: {
+      happyDOM: {
+        settings: { fetch: { disableSameOriginPolicy: true } },
+      },
+    },
   },
   plugins: [WxtVitest()],
 });
