@@ -13,4 +13,9 @@ export default defineConfig({
   security: {
     csp: true,
   },
+  vite: {
+    server: {
+      fs: { strict: false },
+    },
+  },
 });
