@@ -1,4 +1,5 @@
 import type { Browser } from "#imports";
+import { accountsQuery, categoryGroupsQuery, payeesQuery } from "~lib/api";
 import type { Account, Category, CategoryGroupWithCategories } from "~lib/api/client";
 import { ONE_DAY_IN_MILLIS } from "./constants";
 import { createQueryClient } from "./queryClient";
@@ -247,6 +248,18 @@ export async function checkBrowserBarPermission() {
   return !!settings?.omnibox;
 }
 
+/** Format description text for Chromium's XML markup or Firefox's plain-text UI. */
+export function formatOmniboxText(
+  text: string,
+  style?: "match" | "dim",
+  targetBrowser = import.meta.env.BROWSER
+) {
+  if (targetBrowser === "firefox") return style === "match" ? `【${text}】` : text;
+
+  const escapedText = escapeXML(text);
+  return style ? `<${style}>${escapedText}</${style}>` : escapedText;
+}
+
 export function createBrowserBarSuggestions(
   type: "tx" | "transfer",
   possibleTxFields: {
@@ -285,11 +298,11 @@ export function createBrowserBarSuggestions(
                 budget?.currencyFormat
               )
             : "") +
-          (budget ? ` in ${escapeXML(budget.name)}` : "") +
-          (payee ? ` at <match>${escapeXML(payee.name)}</match>` : "") +
-          (category ? ` for <match>${escapeXML(category.name)}</match>` : "") +
-          (account ? ` on <match>${escapeXML(account.name)}</match>` : "") +
-          (memo ? ` memo <match>${escapeXML(memo)}</match>` : "")
+          (budget ? ` in ${formatOmniboxText(budget.name)}` : "") +
+          (payee ? ` at ${formatOmniboxText(payee.name, "match")}` : "") +
+          (category ? ` for ${formatOmniboxText(category.name, "match")}` : "") +
+          (account ? ` on ${formatOmniboxText(account.name, "match")}` : "") +
+          (memo ? ` memo ${formatOmniboxText(memo, "match")}` : "")
         : "transfer: " +
           (amount
             ? formatCurrency(
@@ -297,11 +310,11 @@ export function createBrowserBarSuggestions(
                 budget?.currencyFormat
               )
             : "") +
-          (budget ? ` in ${escapeXML(budget.name)}` : "") +
-          (account ? ` from <match>${escapeXML(account.name)}</match>` : "") +
-          (payee ? ` to <match>${escapeXML(payee.name)}</match>` : "") +
-          (category ? ` for <match>${escapeXML(category.name)}</match>` : "") +
-          (memo ? ` memo <match>${escapeXML(memo)}</match>` : ""),
+          (budget ? ` in ${formatOmniboxText(budget.name)}` : "") +
+          (account ? ` from ${formatOmniboxText(account.name, "match")}` : "") +
+          (payee ? ` to ${formatOmniboxText(payee.name, "match")}` : "") +
+          (category ? ` for ${formatOmniboxText(category.name, "match")}` : "") +
+          (memo ? ` memo ${formatOmniboxText(memo, "match")}` : ""),
   }));
 }
 
@@ -359,19 +372,19 @@ export async function getBrowserBarDataForBudget(budgetId: string) {
   });
   const [{ payees }, { categoryGroups }, { accounts }] = await Promise.all([
     queryClient.query<{ payees: CachedPayee[] }>({
-      queryKey: ["payees", { budgetId }],
+      queryKey: payeesQuery(budgetId).queryKey,
       queryFn: () => ({ payees: [] }),
     }),
     queryClient.query<{
       categoryGroups: CategoryGroupWithCategories[];
     }>({
-      queryKey: ["categoryGroups", { budgetId }],
+      queryKey: categoryGroupsQuery(budgetId).queryKey,
       queryFn: () => ({ categoryGroups: [] }),
     }),
     queryClient.query<{
       accounts: Account[];
     }>({
-      queryKey: ["accounts", { budgetId }],
+      queryKey: accountsQuery(budgetId).queryKey,
       queryFn: () => ({ accounts: [] }),
     }),
   ]);
