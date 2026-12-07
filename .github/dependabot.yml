@@ -36,3 +36,7 @@ updates:
       major:
         update-types:
           - major
+  - package-ecosystem: docker
+    directory: "/"
+    schedule:
+      interval: monthly
