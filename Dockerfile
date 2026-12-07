@@ -1,7 +1,7 @@
 ARG NODE_VERSION=24.22
 ARG DEBIAN_VERSION=trixie
 ARG RUST_VERSION=1.96
-ARG DISTROLESS_SHA=sha256:e8343d4a7da8bb210df0c3ea29de38bbadbba6c773bed0cd8bde506fca3a5c44
+ARG DISTROLESS_SHA=sha256:46bae1955087b0be4992274c775bbc94896c664fad4a45c0ab0cbbb6d4cf47ea
 
 ### BUILD WEBSITE ###
 FROM node:${NODE_VERSION}-${DEBIAN_VERSION}-slim AS build-web
@@ -45,7 +45,7 @@ RUN --mount=type=cache,id=rust_target,target=/app/target \
 
 
 ### RUN SERVER ###
-FROM gcr.io/distroless/cc-debian13@${DISTROLESS_SHA} AS run
+FROM gcr.io/distroless/cc-debian13:nonroot@${DISTROLESS_SHA} AS run
 
 # Copy server binary
 COPY --from=build-server --chown=nonroot /app/run-server /app/server/run-server
