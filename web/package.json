@@ -13,8 +13,8 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@astrojs/mdx": "^8.1.6",
-    "@iconify-json/tabler": "^1.2.47",
-    "astro": "^7.4.13",
+    "@iconify-json/tabler": "^1.2.49",
+    "astro": "^7.4.14",
     "astro-icon": "^1.2.0",
     "sass-embedded": "^1.108.2",
     "sharp": "^0.35.6",
