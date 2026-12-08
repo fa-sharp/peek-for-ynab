@@ -1,5 +1,4 @@
-import { RestrictToVerticalAxis } from "@dnd-kit/abstract/modifiers";
-import { DragDropProvider, type DragEndEvent } from "@dnd-kit/react";
+import type { DragEndEvent } from "@dnd-kit/react";
 import { isSortable } from "@dnd-kit/react/sortable";
 import { useCallback } from "react";
 
@@ -12,6 +11,7 @@ import {
 } from "~components/icons/ActionIcons";
 import { useNotificationsContext, useStorageContext, useYNABContext } from "~lib/context";
 import SavedDraggableItem from "./SavedDraggableItem";
+import SavedDragProvider from "./SavedDragProvider";
 
 /** View of user's saved accounts with balances */
 export default function SavedAccountsView() {
@@ -57,7 +57,7 @@ export default function SavedAccountsView() {
   const { id: budgetId, currencyFormat } = selectedBudgetData;
 
   return (
-    <DragDropProvider modifiers={[RestrictToVerticalAxis]} onDragEnd={onDragEnd}>
+    <SavedDragProvider onDragEnd={onDragEnd}>
       <ul aria-label="Pinned accounts" className="list mb-lg">
         {savedAccountsData.map((account, accountIdx) =>
           !editingItems ? (
@@ -77,7 +77,11 @@ export default function SavedAccountsView() {
               />
             </li>
           ) : (
-            <SavedDraggableItem key={account.id} id={account.id} index={accountIdx}>
+            <SavedDraggableItem
+              key={account.id}
+              id={account.id}
+              index={accountIdx}
+              label={account.name}>
               {(handleRef) => (
                 <AccountView
                   key={account.id}
@@ -113,7 +117,7 @@ export default function SavedAccountsView() {
           )
         )}
       </ul>
-    </DragDropProvider>
+    </SavedDragProvider>
   );
 }
 

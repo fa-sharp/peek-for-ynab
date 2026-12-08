@@ -1,5 +1,4 @@
-import { RestrictToVerticalAxis } from "@dnd-kit/abstract/modifiers";
-import { DragDropProvider, type DragEndEvent } from "@dnd-kit/react";
+import type { DragEndEvent } from "@dnd-kit/react";
 import { isSortable } from "@dnd-kit/react/sortable";
 import { useCallback } from "react";
 
@@ -15,6 +14,7 @@ import type { Account, Category } from "~lib/api/client";
 import { useNotificationsContext, useStorageContext, useYNABContext } from "~lib/context";
 import { findCCAccount, millisToStringValue } from "~lib/utils";
 import SavedDraggableItem from "./SavedDraggableItem";
+import SavedDragProvider from "./SavedDragProvider";
 
 /** View of user's saved categories with balances */
 export default function SavedCategoriesView() {
@@ -85,7 +85,7 @@ export default function SavedCategoriesView() {
   const { id: budgetId, currencyFormat } = selectedBudgetData;
 
   return (
-    <DragDropProvider modifiers={[RestrictToVerticalAxis]} onDragEnd={onDragEnd}>
+    <SavedDragProvider onDragEnd={onDragEnd}>
       <ul aria-label="Pinned categories" className="list mb-lg">
         {savedCategoriesData.map((category, categoryIdx) => {
           // The corresponding credit card account, if this is a CCP category
@@ -115,7 +115,11 @@ export default function SavedCategoriesView() {
               />
             </li>
           ) : (
-            <SavedDraggableItem key={category.id} id={category.id} index={categoryIdx}>
+            <SavedDraggableItem
+              key={category.id}
+              id={category.id}
+              index={categoryIdx}
+              label={category.name}>
               {(handleRef) => (
                 <CategoryView
                   categoryData={category}
@@ -154,7 +158,7 @@ export default function SavedCategoriesView() {
           );
         })}
       </ul>
-    </DragDropProvider>
+    </SavedDragProvider>
   );
 }
 

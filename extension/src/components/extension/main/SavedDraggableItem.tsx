@@ -5,11 +5,13 @@ import { type RefObject, useRef } from "react";
 export default function SavedDraggableItem({
   id,
   index,
+  label,
   children,
   isDragDisabled,
 }: {
   id: string;
   index: number;
+  label: string;
   children?: (handleRef: RefObject<HTMLButtonElement | null>) => React.ReactNode;
   isDragDisabled?: boolean;
 }) {
@@ -21,6 +23,7 @@ export default function SavedDraggableItem({
     index,
     element: itemRef,
     handle: handleRef,
+    data: { label },
     disabled: isDragDisabled,
   });
 
