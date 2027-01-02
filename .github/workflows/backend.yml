@@ -7,7 +7,7 @@ on:
       - "Dockerfile"
       - "fly.toml"
 env:
-  NODE_VERSION: "24.22"
+  NODE_VERSION: "24.24"
   RUST_VERSION: "1.96"
 jobs:
   website:

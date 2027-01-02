@@ -3,7 +3,7 @@ on:
   push:
 
 env:
-  NODE_VERSION: "24.22"
+  NODE_VERSION: "24.24"
 
 jobs:
   test:
