@@ -34,4 +34,4 @@ jobs:
         env:
           FLY_API_TOKEN: ${{ secrets.STAGING_FLY_API_TOKEN }}
           FLY_ORG: peek-for-ynab
-          FLY_REGION: ewr
+          FLY_REGION: iad
